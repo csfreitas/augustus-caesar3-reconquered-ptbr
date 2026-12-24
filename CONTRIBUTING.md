@@ -9,7 +9,43 @@ For a translation into another language, start with the
 an independent translation-only pack without changing the canonical campaign or
 reusing the PT-BR-specific installer. Existing rights notices still apply.
 
-Siga o [checklist de QA comunitário](COMMUNITY_QA_CHECKLIST.md). Abra uma issue e informe missão, UID/evento, versão do Augustus, origem da instalação, locale, resultado esperado e resultado observado. Screenshots são bem-vindos; não anexe assets originais da campanha.
+Siga o [checklist de QA comunitário](COMMUNITY_QA_CHECKLIST.md). Abra uma issue e informe missão, UID/evento, versão do Claudius, origem da instalação, locale, resultado esperado e resultado observado. Screenshots são bem-vindos; não anexe assets originais da campanha.
+
+## Gerar os ZIPs da RC4
+
+Para **jogar**, siga o [README](README.md). Os comandos abaixo são para quem
+mantém a tradução brasileira. Para traduzir outra campanha, use **Nova tradução**
+no Claudius e consulte o [guia do editor](docs/TRANSLATORS_GUIDE.md).
+
+Use Python 3.11 ou superior e o [Claudius Beta 1](https://github.com/csfreitas/claudius/releases/tag/v0.1.0-beta.1).
+Em um perfil de teste, adicione a campanha pública pelo gerenciador.
+Feche o jogo. No PowerShell, a partir da raiz deste repositório, ajuste os caminhos
+para sua instalação. Use o nome exato da pasta ou do arquivo `.campaign` dentro
+de `campaigns`. A pasta de saída deve ser nova e ficar fora do repositório.
+
+```powershell
+$claudius = 'C:\C3-QA\Claudius'
+$perfil = 'C:\C3-QA\perfil'
+$jogo = 'C:\Jogos\Caesar 3\C3'
+$modelo = 'C:\C3-QA\modelo.xml'
+$audio = 'C:\C3-QA\Reconquered-PTBR-v1.0.0-rc.3\Reconquered Campaign\audio'
+$saida = 'C:\C3-QA\rc4'
+
+$processo = Start-Process -FilePath "$claudius\augustus.exe" -WorkingDirectory $claudius -ArgumentList "--profile `"$perfil`" --campaign-template `"Reconquered Campaign`" `"$modelo`" `"$jogo`"" -WindowStyle Hidden -Wait -PassThru
+if ($processo.ExitCode -ne 0) { throw 'Falha ao obter o modelo da campanha' }
+python build_claudius_packs.py --template $modelo --audio $audio --output $saida
+```
+
+Sem `--audio`, o gerador produz só o ZIP de texto. Para gerar as quatro variantes,
+use os 207 WAVs da [RC3](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/tag/v1.0.0-rc.3)
+já extraídos em uma pasta. Os dois planos de mídia registram o SHA-256 de cada
+arquivo. O gerador confere o modelo do Claudius, os XMLs gerados, as associações
+e os hashes antes de montar os pacotes. Se a campanha mudar, revise as linhas
+e os identificadores antes de atualizar os hashes de referência.
+
+Reabra cada ZIP no gerenciador e siga o [roteiro de testes](COMMUNITY_QA_CHECKLIST.md).
+Distribua os ZIPs com `SHA256SUMS.txt`. Mantenha o modelo de origem, o jogo, a campanha
+e os perfis fora do Git e dos downloads.
 
 ## Sugestões de tradução
 
@@ -29,7 +65,7 @@ Siga o [checklist de QA comunitário](COMMUNITY_QA_CHECKLIST.md). Abra uma issue
 
 Ao enviar uma contribuição, você declara que possui direito de fornecê-la ao projeto para avaliação e inclusão. A licença definitiva do projeto ainda será definida antes de uma versão estável.
 
-## Companions de mídia nativa
+## Arquivos de mídia por missão
 
 Não edite manualmente os 20 arquivos em `Reconquered Campaign/localization/pt-BR/media/`. Altere os planos aprovados e execute:
 

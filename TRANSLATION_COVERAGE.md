@@ -1,9 +1,40 @@
-# Cobertura de tradução — v1.0.0-rc.3, 19/09/2026
+# Cobertura da tradução brasileira · v1.0.0-rc.4
 
-Estado: **pré-release técnica; não instalada no perfil principal durante esta preparação**.
-Esta cobertura não significa aprovação linguística/visual das 20 missões.
+## RC4 · 24/12/2026
 
-## Conteúdo preservado e acrescentado
+As duas falas de Mileto voltaram aos eventos corretos. O teste de regressão
+confere o título e a gravação de cada mensagem. As gravações foram preservadas.
+
+| Variante | Campos traduzidos | Falas | Músicas distintas | Usos de música |
+|---|---:|---:|---:|---:|
+| Texto | 709 | 0 | 0 | 0 |
+| Texto e vozes | 709 | 197 | 0 | 0 |
+| Texto e músicas | 709 | 0 | 10 | 40 |
+| Completo | 709 | 197 | 10 | 40 |
+
+Os 709 campos incluem 593 campos de 198 mensagens, 62 de apresentação da campanha
+e 54 nomes no mapa. As 20 missões usam o mesmo conjunto de textos nas quatro variantes.
+O gerenciador lê os nomes de cenário do modelo. Os arquivos alternativos de origem
+não duplicam linhas nos ZIPs.
+
+**Verificação local no Windows x64.** Em dois perfis isolados, um com a campanha
+em pasta e outro com `.campaign`, foram chamadas as funções de importação e instalação
+do executável distribuído na Beta 1. As quatro variantes foram reabertas, instaladas
+e substituídas em sequência. A verificação cobriu os textos importados, o SHA-256 dos
+WAVs, os eventos `wine` e `plaza`, as escolhas de idioma, o histórico e a remoção.
+O gerenciador rejeitou um modelo incompatível. Os dois modelos válidos geraram
+os mesmos quatro ZIPs, byte por byte.
+
+A suíte local teve 43 testes aprovados e um ignorado por falta de permissão para
+criar um link simbólico. Os dois geradores passaram com `--check`.
+A [exportação do modelo](KNOWN_ISSUES.md) registrou uma mensagem do motor na
+campanha original. Não houve teste auditivo nem uma partida completa nesta rodada.
+
+[Como gerar os pacotes](CONTRIBUTING.md) · [O que testar no jogo](COMMUNITY_QA_CHECKLIST.md)
+
+## Histórico da RC3 · 19/09/2026
+
+### Conteúdo preservado e acrescentado
 
 | Superfície | Cobertura verificada | Limite |
 |---|---|---|
@@ -31,7 +62,7 @@ O perfil de QA já tinha aliases preparados localmente; faltava transportá-los 
 pacote. As cópias são byte-idênticas aos overlays de origem deste repositório e
 verificadas por `generate_scenario_aliases.py --check`.
 
-## Decisões de tradução
+### Decisões de tradução
 
 - Identidades `file`, `first-scenario`, UIDs, datas, eras e progressão preservadas.
 - Nomes seguem a terminologia existente: Óstia, Brundisium, Capua, Tarentum,
@@ -51,7 +82,7 @@ verificadas por `generate_scenario_aliases.py --check`.
   Crotona, Veios, Siracusa, Mileto, Tarso, Valentia e Damasco. As três traduções
   preparadas em 18/09 continuam: Ruínas de Cartago, Extremo Oriente e Muralha de Adriano.
 
-## Lacunas que exigem continuação
+### Lacunas que exigem continuação
 
 1. **Mapa imperial:** 54 ocorrências já estão preparadas em
    `localization/pt-BR/empire/`, com aliases dos seis cenários SAVE. Os pares
@@ -85,9 +116,9 @@ Não foi comprovada uma lacuna de variáveis textuais no HUD deste baseline: os
 20 mapas inventariados são versão 18, sem o campo de apresentação introduzido
 posteriormente. Isso não equivale a suporte de tradução para mapas futuros.
 
-## Validação reproduzível
+### Validação reproduzível
 
-Rodada atual de 19/09: **20 testes Python aprovados**, 20 aliases e 20 companions
+Rodada de 19/09: **20 testes Python aprovados**, 20 aliases e 20 companions
 válidos. Pacote com 82 arquivos de localização. Auditoria contra o Git anterior:
 198 UIDs e todos os números preservados nos 93 campos alterados; única troca de
 referência gráfica foi o ícone de instruções. Novas regressões cobrem palavras
@@ -117,6 +148,6 @@ A preparação da RC3 acrescenta testes de segurança e recuperação do instala
 Os resultados finais ficam registrados nas notas da release e no CI do repositório;
 as contagens acima descrevem a rodada de conteúdo anterior a essas correções.
 O QA visual/auditivo integral deste candidato ainda não foi executado.
-Esta RC3 usa exclusivamente a rota nativa; os wrappers também chamam essa rota.
+A RC3 usava a instalação nativa. Na RC4, use o gerenciador do Claudius.
 O módulo legado permanece somente como dependência compartilhada e não deve ser
 usado para instalar o payload ampliado.

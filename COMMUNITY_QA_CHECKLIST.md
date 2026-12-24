@@ -6,15 +6,14 @@ Este roteiro valida a localização PT-BR sem exigir que cada participante concl
 
 - use uma cópia de teste da instalação e da campanha; não altere sua instalação principal sem backup;
 - use somente o Reconquered público correspondente ao `fileid=2243`;
-- registre a versão ou commit do Augustus e a versão do pacote PT-BR;
+- registre a versão do Claudius e a versão do pacote PT-BR;
 - registre sistema operacional, arquitetura, origem do Caesar III (Steam, CD-ROM ou outra distribuição legítima), formato da campanha (diretório ou `.campaign`) e locale selecionado;
 - não publique mapas, XMLs canônicos, músicas, vozes, imagens ou outros assets originais do Reconquered/Caesar III;
 - não use nem anexe conteúdo obtido em canais privados de Tester.
 
-Para a `v1.0.0-rc.3`, use a rota nativa documentada no [README](README.md) e o
-Claudius `26e050892` ou build com suporte equivalente. Não basta a PR #1893
-isolada. Instalações RC1/RC2 devem ser removidas com seus próprios instaladores
-antes da migração; preserve todos os backups.
+Na RC4, instale [um dos quatro ZIPs](README.md) no gerenciador da Beta 1.
+Registre o nome do ZIP e as escolhas de **Texto**, **Voz** e **Música**.
+Para testar a dublagem e a trilha juntas, use a variante completa.
 
 ## 2. Verificação básica
 
@@ -22,7 +21,7 @@ antes da migração; preserve todos os backups.
 - [ ] A missão inicia sem crash.
 - [ ] O texto exibido está em PT-BR.
 - [ ] Acentos e `ç` aparecem corretamente; problemas visuais de caracteres devem ser classificados como **glifo**, não como tradução.
-- [ ] O log do Augustus não apresenta erro novo relacionado ao carregamento da localização.
+- [ ] O log do Claudius não apresenta erro novo relacionado ao carregamento da localização.
 - [ ] Na rota nativa, o log registra o carregamento dos overlays de mensagens e de mídia para a missão.
 
 ## 3. Briefing
@@ -37,6 +36,9 @@ antes da migração; preserve todos os backups.
 ## 4. Eventos durante a missão
 
 Para cada evento, anote missão e UID.
+
+- [ ] Em Mileto, `wine` reproduz **Vinho e Saúde** e `plaza` reproduz **Praça Liberada**.
+- [ ] Com **Voz** em **Original**, a locução PT-BR deixa de tocar sem alterar o texto.
 
 - [ ] O texto PT-BR corresponde integralmente ao texto canônico, com apenas as correções históricas aprovadas.
 - [ ] Quando houver fala planejada, o áudio correto inicia.
@@ -56,23 +58,21 @@ Para cada evento, anote missão e UID.
 
 A vitória ainda não possui aprovação funcional dentro do jogo e é uma prioridade do QA comunitário.
 
-## 6. Fallback da rota nativa
+## 6. Atualização e remoção
 
-Estes casos são opcionais e destinados a testadores técnicos. Preserve uma cópia do pacote antes de alterar qualquer fixture.
-
-- [ ] Fala localizada ausente: usa fala canônica e mantém música localizada.
-- [ ] Música localizada ausente: mantém fala localizada e usa música canônica.
-- [ ] Entrada de mídia ausente: mantém texto PT-BR e usa mídia canônica.
-- [ ] Companion inválido ou incompatível: mantém o overlay textual e ignora somente o companion de mídia.
-- [ ] O mesmo comportamento ocorre em campanha por diretório e, quando suportado, em pacote `.campaign`.
+- [ ] Troque o pacote completo pelo de texto. Confira que o texto continua em português e o áudio volta ao original.
+- [ ] Troque entre as opções com vozes e com músicas. Verifique que os áudios da opção anterior não ficam ativos.
+- [ ] Remova o pacote pelo gerenciador e confira se a campanha e os saves continuam disponíveis.
+- [ ] Repita o teste com a campanha em pasta e no formato `.campaign`, se possível.
 
 ## 7. Como relatar
 
-Abra ou complemente a [issue comunitária de QA](https://github.com/csfreitas/reconquered-ptbr/issues/1) com:
+Use o [formulário de teste](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/issues/new/choose) e inclua as informações abaixo.
 
 ```text
 Pacote PT-BR:
-Augustus (versão/commit):
+Claudius (versão/commit):
+Arquivo ZIP e idiomas de texto, voz e música:
 Sistema/arquitetura:
 Origem do Caesar III:
 Formato da campanha: diretório | .campaign

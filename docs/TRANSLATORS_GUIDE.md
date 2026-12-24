@@ -1,62 +1,36 @@
-# Creating a Reconquered language pack with Claudius
+# Translate a campaign with Claudius
 
-This guide is for translators creating **their own language packs**, not only
-Portuguese. Start with one mission and text; add narration and music once the
-text works. You do not need to rebuild the engine for each translation.
+## 1. Start with the campaign manager
 
-Claudius is a community integration build based on Augustus, not an official
-Augustus or Reconquered release. It remains experimental: **back up your files
-and test separately before using important saves**.
+Download [Claudius Beta 1 for Windows x64](https://github.com/csfreitas/claudius/releases/tag/v0.1.0-beta.1).
+Extract the entire ZIP and open `Claudius.exe`. Check the installation, then locate
+your Caesar III data if prompted. Back up existing saves before testing.
 
-## 1. Download a compatible build
+1. Get a clean copy of the campaign. For this example, use
+   [Reconquered](https://caesar3.heavengames.com/downloads/showfile.php?fileid=2243).
+   Choose **Add campaign** and select `Settings.xml` or the `.campaign` file.
+2. Select the campaign and choose **New translation**. Enter a locale such as
+   `fr` for French. Start with one briefing. Preserve formatting codes and
+   message variables. Blank fields fall back to the campaign text.
+3. Use **Save ZIP** to keep an editable project or **Save and install** to try
+   it. **Continue from ZIP** reopens a project for the same campaign version.
+4. Add your own WAV files to the corresponding messages if you have permission
+   to share them. Test text, voice and music independently.
 
-Use [Claudius v0.1.0-alpha.2](https://github.com/csfreitas/augustus/releases/tag/claudius-v0.1.0-alpha.2),
-based on engine commit `26e0508921bcb1c01166fc683a59fb1917fa2426`:
+These steps also work for other custom campaigns. Each project belongs to a
+particular campaign template. Start from that campaign's own text and identifiers.
+See the [Claudius translation guide](https://github.com/csfreitas/claudius/blob/main/doc/custom_campaign_localization.md)
+for the general workflow.
 
-- **Windows x64:** download `Claudius-v0.1.0-alpha.2-windows-x64-SDL2.zip`.
-  Extract the complete package into a new folder, keeping `assets/` beside the
-  executable, which is still named `augustus.exe`.
-- `Claudius-v0.1.0-alpha.2-assets.zip` is for developers using a matching build;
-  it is **not** the executable. Do not mix alpha.1 assets with this build.
-- Check `SHA256SUMS.txt` and the release README, including the Microsoft Visual
-  C++ Redistributable x64 requirement. Do not obtain DLLs from unofficial sites.
+## 2. Bring an existing XML translation into the editor
 
-You also need your own legitimate Caesar III data and Marek's public Reconquered
-campaign. Neither is included. The PT-BR reference targets the public baseline
-identified as `fileid=2243`; record the exact version you translate and recheck
-your pack after campaign updates.
+Use **Import XML text** and choose the locale's `campaign.xml`. Keep the
+`messages` and `empire` directories next to it. The editor imports matching text
+only. Attach the recordings separately. Save a new ZIP and reopen it to check it.
 
-**Alpha.1 is too old for the complete workflow below.** Text localization alone
-is not enough for localized audio, metadata and imperial names together. Other
-platforms need a compatible build and separate testing; this ZIP is Windows x64.
-
-The [reference CI run](https://github.com/csfreitas/augustus/actions/runs/35470768723)
-also has development artifacts. These require a GitHub login and expire; see
-[GitHub's instructions](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
-Prefer the release above for a stable download link.
-
-## 2. Prepare a test campaign and choose your language
-
-1. Close Augustus/Claudius. Back up the existing user directory, campaign and saves.
-   Extract Claudius separately instead of replacing your working installation.
-2. **A separate executable folder does not isolate the profile.** Claudius shares
-   Augustus preferences, including `user_dir.txt` and `data_dir.txt`. A separate
-   OS account or VM provides stronger isolation. Otherwise record the existing
-   paths, use **Configuration / General Settings / User directory** to select a
-   test directory, and restore the original setting afterwards. Never run both
-   builds simultaneously against the same profile.
-3. Put a private copy of the campaign in the test user directory's
-   `campaigns/Reconquered Campaign/`. Keep its original folder name, `Settings.xml`,
-   scenario filenames and source files. Author against an unpacked campaign first.
-4. Select your language in the game configuration. Campaign overlays **do not add
-   entries to the game's language menu**. The base-game language or a valid,
-   legitimately obtained game-language directory must be available. Such a
-   directory is recognized through its game text/message files, not through a
-   campaign's `localization/` folder.
-
-There is no `--userdirectory` option in this build. Its positional data-directory
-argument selects Caesar III data, not an isolated profile. The log's
-`Pref dir location:` entry identifies the preferences directory.
+Sections 3–8 describe the older source XML format for maintainers. Skip to
+[sharing a pack](#9-share-a-manager-zip) when working entirely in the editor.
+The PT-BR build script, filename aliases and hashes are specific to Reconquered.
 
 ## 3. Create a locale folder
 
@@ -250,78 +224,30 @@ imperial overlay already uses `Valencia`. Metadata keys also match the actual
 scenario. The PT-BR alias generator is hardcoded to its locale: do not run it
 unchanged to generate another language's files.
 
-## 9. Build a translation-only ZIP
+## 9. Share a manager ZIP
 
-Create a **new, empty staging folder**, not an archive of your installed campaign:
+Share the ZIP saved by the editor. Keep release notes, checksums and your rights
+notice alongside it. The manager expects `pack.xml` at the root and only the
+referenced `audio/<sha256>.wav` files. Do not repackage the campaign, original
+maps, game assets or saves. Respect the [PT-BR rights notice](../LICENSE-NOTICE.md).
 
-```text
-Reconquered-fr-0.1.0/
-  README.md
-  SHA256SUMS.txt
-  locales-entry.xml.example
-  payload/
-    Reconquered Campaign/
-      localization/
-        fr/
-          campaign.xml
-          messages/...
-          media/...
-          empire/...
-          audio/...
-```
-
-Include only implemented overlays and media you may distribute. The locale-entry
-example is a merge instruction, **not** a replacement shared registry. Document
-language, pack version, exact campaign baseline, required Claudius release,
-covered missions, missing content, media credits, installation/removal and actual
-test results. Generate SHA-256 checksums and a relative file list for safe removal.
-
-Compress the staging folder with a ZIP tool. Large audio may be split into ZIPs
-that extract into the same folder structure; list every required volume. Do not
-include maps, saves, profiles, `Settings.xml`, canonical message XMLs, private
-testing material or original game/campaign media without permission.
-
-The PT-BR RC3 is a structural reference, **not a generic installer or media
-library**. Its installer, plans, filenames and hashes are specific to PT-BR.
-Renaming folders or disabling its checks does not make it suitable for your pack.
-PT-BR text, voices and music are not generally licensed for redistribution in
-another pack: see [the rights notice](../LICENSE-NOTICE.md).
-
-A first pack does not need a custom installer or Python for installation. If you
-later write an installer, preserve other locales and originals, validate baseline
-and paths, record owned files, back up before replacement and support recovery.
+Beta 1 replaces the entire previous pack for a locale. If you offer separate
+downloads, make each one self-contained. For example, include the same French
+text in both a text-only ZIP and a ZIP with French text and narration.
+State the exact campaign version, tested engine, locale and coverage.
+A WAV may be up to 96 MiB, with at most 1 GiB of uncompressed audio per ZIP.
 
 ## 10. Install, update and remove a pack
 
-1. Close the game and other installers. Back up the test campaign's existing
-   `localization/` outside the campaign and keep the previous pack.
-2. Extract the language ZIP(s) into staging. Verify the author's file list/checksums
-   and inspect the payload before copying it into the campaign.
-3. Copy `payload/Reconquered Campaign/localization/fr/` into the test campaign's
-   `localization/fr/`. Stop on unexpected conflicts. When updating, preserve the
-   old files before replacing only those owned by this pack.
-4. Merge the locale entry into `localization/locales.xml` if required, keeping all
-   other languages. Do not install the `.example` file as a second registry.
-5. Start compatible Claudius, select the language and campaign, and check the
-   campaign picker, scenario screen, message text and narration.
+Select the matching campaign and use **Install or update ZIP**. Open the ZIP
+directly. Set **Text**, **Voice** and **Music** and choose **Apply languages**.
+**Follow text** uses the chosen language when that channel is available.
+Choose **Original** to keep the campaign's audio. Test the same way after an update.
 
-The destination is
-`<test-user-directory>/campaigns/Reconquered Campaign/localization/fr/`.
-Do not create `Reconquered Campaign/Reconquered Campaign/` or put the extra
-`payload/` wrapper inside the campaign.
-
-To remove a pack, close the game, compare files with its list/hashes, remove only
-unchanged pack-owned files and restore saved originals. Keep user-edited files
-for review. Remove only your registry entry; do not roll back other languages
-added after the backup. Never delete the whole campaign, saves or shared registry
-to remove a language pack.
-
-**A language-only ZIP is not a `.campaign` add-on mounted separately.** For private
-packaged-campaign testing, insert the overlay into a copy of the complete campaign
-ZIP. Its internal root must contain `Settings.xml`, `scenario/` and `localization/`
-directly, without an extra wrapper. Use the `.campaign` extension. Do not
-redistribute that complete campaign without permission. Begin with a directory;
-packaged-campaign support is a separate test.
+Select the installed text language and choose **Remove pack** to remove it.
+The manager keeps the previous version in the profile history. Keep a separate
+copy of your editable ZIP. If the campaign version changed, export a new project
+and review the affected messages before publishing another build.
 
 ## 11. Validate before sharing
 
@@ -346,7 +272,7 @@ active user directory, selected campaign and exact `.mapx`/`.svx` filename stem.
 
 ### Technical reference
 
-Checked against Claudius `26e050892` on 19 September 2026.
+The legacy XML examples refer to engine commit `26e050892`.
 The [engine format reference](https://github.com/csfreitas/augustus/blob/26e0508921bcb1c01166fc683a59fb1917fa2426/doc/custom_campaign_localization.md)
 contains additional examples and schema details. The [PT-BR coverage report](../TRANSLATION_COVERAGE.md)
 and [QA checklist](../COMMUNITY_QA_CHECKLIST.md) illustrate scope/evidence tracking;

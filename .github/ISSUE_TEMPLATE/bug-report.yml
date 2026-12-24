@@ -1,17 +1,17 @@
 name: Relato de QA comunitário
-description: Informe um problema encontrado no pacote PT-BR ou na rota experimental de mídia nativa.
+description: Informe um problema encontrado na tradução PT-BR ou na instalação pelo Claudius.
 title: "[QA] "
 labels: ["community-test"]
 body:
   - type: markdown
     attributes:
       value: |
-        Antes de relatar, consulte o [checklist de QA comunitário](https://github.com/csfreitas/reconquered-ptbr/blob/feature/native-localized-media-package/COMMUNITY_QA_CHECKLIST.md). Não anexe assets originais ou conteúdo privado de Tester.
+        Antes de relatar, consulte o [checklist de QA comunitário](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/blob/main/COMMUNITY_QA_CHECKLIST.md). Não anexe assets originais ou conteúdo privado de Tester.
   - type: input
     id: package
     attributes:
-      label: Versão do pacote PT-BR
-      placeholder: "v1.0.0-rc.2 ou commit da branch experimental"
+      label: Versão e variante do pacote PT-BR
+      placeholder: "Reconquered-PTBR-v1.0.0-rc.4-completo.zip"
     validations:
       required: true
   - type: input
@@ -24,7 +24,7 @@ body:
   - type: input
     id: augustus
     attributes:
-      label: Versão ou commit do Augustus
+      label: Versão do Claudius ou outro motor usado
     validations:
       required: true
   - type: input
@@ -51,8 +51,8 @@ body:
   - type: input
     id: locale
     attributes:
-      label: Locale selecionado
-      placeholder: "pt-BR"
+      label: Idiomas de texto, voz e música
+      placeholder: "pt-BR, Seguir texto, Original"
     validations:
       required: true
   - type: dropdown
