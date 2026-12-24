@@ -13,10 +13,10 @@
     <message uid="disease">
         <speech filename="RC07_07E03_Disease_PTBR_G01.wav" />
     </message>
-    <message uid="plaza">
+    <message uid="wine">
         <speech filename="RC07_07E04_Wine_Health_History_PTBR_G01.wav" />
     </message>
-    <message uid="wine">
+    <message uid="plaza">
         <speech filename="RC07_07E05_Plaza_Unlocked_PTBR_G01.wav" />
     </message>
     <message uid="victory">

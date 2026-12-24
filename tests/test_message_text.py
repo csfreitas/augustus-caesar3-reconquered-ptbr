@@ -66,6 +66,19 @@ class MessageTextTest(unittest.TestCase):
         for field in campaign.iter():
             self.assertIsNone(outdated.search(field.text or ""))
 
+    def test_miletus_wine_and_plaza_narration_matches_the_message(self):
+        scenario = "RC07 Miletus.xml"
+        messages = ET.parse(MESSAGES / scenario)
+        media = ET.parse(MESSAGES.parent / "media" / scenario)
+        for uid, title, filename in (
+            ("wine", "Vinho e Saúde", "RC07_07E04_Wine_Health_History_PTBR_G01.wav"),
+            ("plaza", "Praça Liberada", "RC07_07E05_Plaza_Unlocked_PTBR_G01.wav"),
+        ):
+            with self.subTest(uid=uid):
+                message = f"message[@uid='{uid}']"
+                self.assertIn(title, messages.findtext(f"{message}/title", ""))
+                self.assertEqual([s.get("filename") for s in media.findall(f"{message}/speech")], [filename])
+
     def test_large_temples_unlock_sanctuaries_not_more_large_temples(self):
         root = ET.parse(MESSAGES / "RC20 Massilia.xml").getroot()
         objective = root.findtext("message[@uid='large temples']/text", "")

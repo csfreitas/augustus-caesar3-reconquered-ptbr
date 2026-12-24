@@ -582,7 +582,7 @@
           "duration_seconds": 50.145
         },
         {
-          "uid": "plaza",
+          "uid": "wine",
           "file": "RC07_07E04_Wine_Health_History_PTBR_G01.wav",
           "sha256": "8CFA5DE4826AFA1B219BE8CA701B55F33C83B0FEFD90EDBA5D8C723C0630F389",
           "channels": 1,
@@ -591,7 +591,7 @@
           "duration_seconds": 52.442
         },
         {
-          "uid": "wine",
+          "uid": "plaza",
           "file": "RC07_07E05_Plaza_Unlocked_PTBR_G01.wav",
           "sha256": "C33465A85D294E64A47A4298CDC9395FA00B18A068CD97693C6E346E41D9C0B2",
           "channels": 1,
