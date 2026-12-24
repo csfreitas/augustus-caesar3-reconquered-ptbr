@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.3",
+  "version": "1.0.0-rc.4",
   "status": "technical-prerelease-full-mission-qa-pending",
   "baseline": "Reconquered public fileid=2243; exact hashes in integration plans",
   "localized_missions": 20,
@@ -9,10 +9,11 @@
   "localization_files": 82,
   "metadata_fields": 62,
   "localized_empire_occurrences": 54,
-  "installer": "native-localization-only",
-  "python_requirement": "3.11+",
-  "engine_requirement": "Claudius 26e0508921bcb1c01166fc683a59fb1917fa2426 or equivalent messages, native media, metadata and empire display-name support",
+  "installer": "Claudius campaign manager (pack.xml v1)",
+  "pack_variants": ["texto", "texto-vozes", "texto-musicas", "completo"],
+  "python_requirement": "3.11+ for maintainers only",
+  "engine_requirement": "Claudius v0.1.0-beta.1 Windows x64",
   "not_official": true,
-  "remote_publication": true,
-  "supersedes": "v1.0.0-rc.2"
+  "remote_publication": false,
+  "supersedes": "v1.0.0-rc.3"
 }
