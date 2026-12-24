@@ -14,6 +14,6 @@
   "python_requirement": "3.11+ for maintainers only",
   "engine_requirement": "Claudius v0.1.0-beta.1 Windows x64",
   "not_official": true,
-  "remote_publication": false,
+  "remote_publication": true,
   "supersedes": "v1.0.0-rc.3"
 }
