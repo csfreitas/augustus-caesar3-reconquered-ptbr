@@ -1,6 +1,6 @@
 # Reconquered em português do Brasil
 
-**v1.0.0-rc.4** · [Versões e downloads](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases) · [English guide for translators](docs/TRANSLATORS_GUIDE.md)
+**[Baixar a RC4 completa (850 MiB)](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/Reconquered-PTBR-v1.0.0-rc.4-completo.zip)** · [Notas da RC4](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/tag/v1.0.0-rc.4) · [English guide for translators](docs/TRANSLATORS_GUIDE.md)
 
 Tradução comunitária das 20 missões de Reconquered para Caesar III. Inclui 198 mensagens,
 os títulos e descrições das missões e nomes de cidades no mapa do Império.
@@ -10,20 +10,19 @@ A RC4 corrige duas falas trocadas em Mileto. **Vinho e Saúde** e **Praça Liber
 agora usam as gravações correspondentes. Os áudios são os mesmos da RC3.
 A revisão das 20 missões em jogo continua em andamento.
 
-## Qual ZIP baixar?
+## Pacotes da RC4
 
-Escolha **um** arquivo da RC4. Para ter tudo, baixe o **completo**.
-O gerenciador substitui o pacote anterior de `pt-BR` a cada instalação.
+Escolha **um único ZIP**. Todos incluem o texto em português. Ao instalar outra
+variante, o gerenciador substitui o pacote anterior de `pt-BR`.
 
-| Arquivo | Texto | Vozes | Músicas | Tamanho aproximado |
-|---|:---:|:---:|:---:|---:|
-| `Reconquered-PTBR-v1.0.0-rc.4-completo.zip` | Sim | 197 | 10 | 850 MiB |
-| `Reconquered-PTBR-v1.0.0-rc.4-texto-vozes.zip` | Sim | 197 | — | 455 MiB |
-| `Reconquered-PTBR-v1.0.0-rc.4-texto-musicas.zip` | Sim | — | 10 | 395 MiB |
-| `Reconquered-PTBR-v1.0.0-rc.4-texto.zip` | Sim | — | — | 88 KiB |
+| Baixar ZIP | Falas | Músicas | Tamanho aproximado |
+|---|---:|---:|---:|
+| [Completo](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/Reconquered-PTBR-v1.0.0-rc.4-completo.zip) | 197 | 10 | 850 MiB |
+| [Texto e vozes](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/Reconquered-PTBR-v1.0.0-rc.4-texto-vozes.zip) | 197 | — | 455 MiB |
+| [Texto e músicas](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/Reconquered-PTBR-v1.0.0-rc.4-texto-musicas.zip) | — | 10 | 395 MiB |
+| [Somente texto](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/Reconquered-PTBR-v1.0.0-rc.4-texto.zip) | — | — | 88 KiB |
 
-O arquivo `SHA256SUMS.txt` permite conferir os downloads. Os arquivos **Source code**
-do GitHub são para desenvolvimento. Para jogar, use um dos quatro ZIPs da tabela.
+[Conferir os downloads com SHA-256](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases/download/v1.0.0-rc.4/SHA256SUMS.txt) · [Todas as versões](https://github.com/csfreitas/augustus-caesar3-reconquered-ptbr/releases)
 
 ## Como instalar no Windows
 
@@ -52,7 +51,7 @@ de Brundisium tem apenas texto.
 
 - **Já usa o gerenciador?** Selecione a campanha e abra a variante desejada em
   **Instalar ou atualizar ZIP**. Confira as três escolhas de idioma. Para ouvir a
-  correção de Mileto, use **completo** ou **texto-vozes**.
+  correção de Mileto, use **Completo** ou **Texto e vozes**.
 - **Usou o instalador antigo ou copiou arquivos à mão?** Use uma cópia limpa
   da campanha no gerenciador. Preserve o perfil antigo e os backups.
   Se for restaurar a instalação antiga, siga as instruções da
